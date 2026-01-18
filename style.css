@@ -1,0 +1,153 @@
+/* style.css の現在のコードを以下の内容で上書き */
+
+/* =========================================== */
+/* ★ 選択肢ボタンエリアのスタイル (.choices-area, .choice-button) */
+/* =========================================== */
+/* 選択肢ボタン全体をまとめるエリア */
+.choices-area {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    width: 100%;
+}
+
+/* 個々の選択肢ボタンのスタイル */
+.choices-area button.choice-button {
+    font-size: 1.8em; 
+    width: 90%; 
+    max-width: 600px;
+    padding: 15px 25px;
+    height: auto;
+    line-height: 1.5;
+    background-color: #ffdab9;
+    color: #333;
+    border: 3px solid #cd5c5c;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.choices-area button.choice-button:hover:not(:disabled) {
+    background-color: #ffc0cb;
+    transform: translateY(-2px);
+}
+
+/* 新しいボタンと表示エリアをまとめるためのスタイル */
+.action-area {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; /* CSSでの修正はこのままにしておき、ボタンのクリックを優先します */
+}
+
+/* 共通のボタンスタイル */
+.action-area button {
+    padding: 15px 25px;
+    font-size: 1.3em;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    
+    /* 👈 ボタンが確実にクリックできるように、z-indexとpositionを設定 */
+    position: relative;
+    z-index: 10;
+}
+
+/* 各ボタン固有のスタイル */
+#showMeaningButton {
+    background-color: #6495ED;
+    color: white;
+    border: none;
+}
+
+#showMeaningButton:hover {
+    background-color: #5587e6;
+    transform: translateY(-2px);
+}
+
+#showAuthorButton {
+    background-color: #DAA520;
+    color: white;
+    border: none;
+}
+
+#showAuthorButton:hover {
+    background-color: #c7961b;
+    transform: translateY(-2px);
+}
+
+#nextQuizButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+}
+
+/* 情報表示エリアのスタイル */
+#infoDisplayArea {
+    background-color: #FFFACD;
+    border: 2px solid #D2B48C;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+    width: 80%;
+    max-width: 700px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    
+    /* 👈 アニメーションを無効化し、display: none に戻す */
+    max-height: initial !important; /* アニメーションの残骸をリセット */
+    opacity: initial !important;
+    transition: none !important;
+    
+    /* 👈 暫定的に非表示にしていますが、JSで display: block に戻します */
+}
+
+/* トグル機能用のis-openスタイルは不要なので削除 */
+
+#meaningText {
+    font-size: 1.2em;
+    color: #444;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+#authorText {
+    font-size: 1.1em;
+    color: #666;
+    font-style: italic;
+}
+
+/* =========================================== */
+/* ★ ルビ（フリガナ）表示のスタイル */
+/* =========================================== */
+rt {
+    font-size: 0.5em;
+    font-weight: normal;
+    user-select: none;
+}
+
+/* 選択肢ボタン内のルビの親文字のサイズ調整 */
+.choices-area button.choice-button ruby {
+    font-size: 1em;
+}
+
+/* 問題文のIDとテキストのスタイル調整 */
+.quiz-id {
+    font-size: 0.7em;
+    color: #666;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.quiz-text {
+    font-size: 1.5em;
+    font-weight: bold;
+}

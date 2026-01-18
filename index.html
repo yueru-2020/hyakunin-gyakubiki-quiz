@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百人一首クイズ（逆引き編）</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>百人一首クイズへようこそ！（逆引き編）</h1>
+    <p>下の句を見て、正しい上の句を選んでください。</p>
+    <p id="scoreDisplay">スコア: 0</p>
+
+    <div class="question-area">
+        <p id="kamiNoKu">下の句がここに表示されます</p>
+    </div>
+
+    <div class="choices-area">
+        <button class="choice-button">下の句1</button>
+        <button class="choice-button">下の句2</button>
+        <button class="choice-button">下の句3</button>
+    </div>
+
+    <div class="action-area"> <button id="showMeaningButton" style="display: none;">現代語訳を見る</button>
+        <button id="showAuthorButton" style="display: none;">作者を見る</button>
+        <button id="nextQuizButton" style="display: none;">次の問題へ</button>
+
+        <div id="infoDisplayArea" style="display: none;">
+            <p id="meaningText"></p>
+            <p id="authorText"></p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
